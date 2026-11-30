@@ -63,7 +63,7 @@ print(fruits)  # ['avocado', 'orange', 'mango', 'lemon']
 fruits[1] = 'apple'
 print(fruits)  # ['avocado', 'apple', 'mango', 'lemon']
 last_index = len(fruits)
-fruits[last_index] = 'lime'
+fruits[last_index-1] = 'lime'
 print(fruits)  # ['avocado', 'apple', 'mango', 'lime']
 
 # checking items
@@ -86,7 +86,7 @@ fruits = ['banana', 'orange', 'mango', 'lemon']
 fruits.insert(2, 'apple')  # insert apple between orange and mango
 print(fruits)           # ['banana', 'orange', 'apple', 'mango', 'lemon']
 # ['banana', 'orange', 'apple', 'mango', 'lime','lemon',]
-fruits.list(3, 'lime')
+fruits.insert(3, 'lime')
 print(fruits)
 
 # remove

@@ -34,6 +34,7 @@
     - [Update with query](#update-with-query)
     - [Delete Document](#delete-document)
     - [Drop a collection](#drop-a-collection)
+  - [Added applied activity: In-memory document-store adapter](#added-applied-activity-in-memory-document-store-adapter)
   - [💻 Exercises: Day 27](#-exercises-day-27)
 
 # 📘 Day 27
@@ -652,6 +653,12 @@ db.students.drop()
 ```
 
 Now, we have deleted the students collection from the database.
+
+## Added applied activity: In-memory document-store adapter
+
+This short applied lab models the insert, find, and update operations from this lesson without connecting to MongoDB. It uses an in-memory adapter for a deterministic local example and test; it is not a MongoDB integration.
+
+Open the [lab README](applied-labs/r27-t001/README.md) and run the [example](applied-labs/r27-t001/example.py). The input is `{'id': 1, 'name': 'Ada'}`. After updating the name to `Grace`, finding ID `1` should return `{'id': 1, 'name': 'Grace'}`. Inserting another document with ID `1` should raise a duplicate-ID error.
 
 ## 💻 Exercises: Day 27
 

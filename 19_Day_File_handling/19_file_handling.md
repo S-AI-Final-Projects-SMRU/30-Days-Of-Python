@@ -34,6 +34,7 @@
     - [Exercises: Level 1](#exercises-level-1)
     - [Exercises: Level 2](#exercises-level-2)
     - [Exercises: Level 3](#exercises-level-3)
+    - [Added Activity: Applied Lab (R27-T003)](#added-activity-applied-lab-r27-t003)
 
 # 📘 Day 19
 
@@ -510,6 +511,15 @@ field: skills
    1) Count the number of lines containing python or Python
    2) Count the number lines containing JavaScript, javascript or Javascript
    3) Count the number lines containing Java and not JavaScript
+
+### Added Activity: Applied Lab (R27-T003)
+
+> Note: This is an added applied-lab activity, not an original numbered exercise or exercise level from the Day 19 lesson.
+
+* **Lab**: [R27-T003 — CSV Round Trip with a Reference Comparison](./applied-labs/r27-t003/README.md) ([example.py](./applied-labs/r27-t003/example.py), [test_csv_round_trip.py](./applied-labs/r27-t003/test_csv_round_trip.py))
+* **Focus**: Writes and reads UTF-8 CSV with `csv.DictWriter` / `csv.DictReader`. The output is compared against an independent expected-result table and a simpler, hand-written reference implementation.
+* **Inputs**: `[{"name": "Ada, Jr.", "score": 7}]`, and empty data `[]`
+* **Expected result**: the file text is `name,score\r\n"Ada, Jr.",7\r\n` and reading it back gives `[{"name": "Ada, Jr.", "score": 7}]`. Empty data writes only the header, `name,score\r\n`.
 
 🎉 CONGRATULATIONS ! 🎉
 

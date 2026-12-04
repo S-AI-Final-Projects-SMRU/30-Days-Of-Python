@@ -28,6 +28,7 @@
   - [💻 Exercises - Day 2](#-exercises---day-2)
     - [Exercises: Level 1](#exercises-level-1)
     - [Exercises: Level 2](#exercises-level-2)
+    - [Added Activity: Applied Lab (R27-T002)](#added-activity-applied-lab-r27-t002)
 
 # 📘 Day 2
 
@@ -298,6 +299,15 @@ Number data types in Python:
     3. Take radius as user input and calculate the area.
 13. Use the built-in input function to get first name, last name, country and age from a user and store the value to their corresponding variable names
 14. Run help('keywords') in Python shell or in your file to check for the Python reserved words or keywords
+
+### Added Activity: Applied Lab (R27-T002)
+
+> Note: This is an added applied-lab activity, not an original numbered exercise or exercise level from the Day 2 lesson.
+
+* **Lab**: [R27-T002 — Typed Profile Normalizer](./applied-labs/r27-t002/README.md) ([example.py](./applied-labs/r27-t002/example.py), [test_normalize_profile.py](./applied-labs/r27-t002/test_normalize_profile.py))
+* **Boundary condition**: `bool()` of any non-empty string is `True`, so `bool("false")` is `True`. The lab parses `"true"`/`"false"` text explicitly instead of casting it with `bool()`, and rejects empty or invalid values.
+* **Input**: `{"name": " Ada ", "age": "20", "active": "false"}`
+* **Expected result**: `{"name": "Ada", "age": 20, "active": False}`. `age="twenty"` is rejected with `ValueError`.
 
 🎉 CONGRATULATIONS ! 🎉
 

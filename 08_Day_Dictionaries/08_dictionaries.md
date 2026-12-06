@@ -34,6 +34,7 @@
     - [Getting Dictionary Keys as a List](#getting-dictionary-keys-as-a-list)
     - [Getting Dictionary Values as a List](#getting-dictionary-values-as-a-list)
   - [💻 Exercises: Day 8](#-exercises-day-8)
+  - [Added Activity: R27-T005 Inventory Mapping Lab](#added-activity-r27-t005-inventory-mapping-lab)
 
 # 📘 Day 8
 
@@ -336,6 +337,23 @@ print(values)     # dict_values(['value1', 'value2', 'value3', 'value4'])
 9. Change the dictionary to a list of tuples using _items()_ method
 10. Delete one of the items in the dictionary
 11. Delete one of the dictionaries
+
+### Added Activity: R27-T005 Inventory Mapping Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Apply signed stock changes to a dictionary and reject any change that would make a stock negative. Lab: [applied-labs/r27-t005](./applied-labs/r27-t005/README.md)
+
+| Stock | Changes | Expected result |
+| :--- | :--- | :--- |
+| `{"tea": 3}` | `{"tea": -2, "coffee": 4}` | `{"tea": 1, "coffee": 4}` |
+| `{"tea": 3}` | `{"tea": -4}` | raises an error; the original stays `{"tea": 3}` |
+
+Storage, clock and event log are passed in, so the lab uses only local, repeatable fixtures, and two isolated runs give the same result.
+
+```sh
+python3 -m unittest discover -s 08_Day_Dictionaries/applied-labs/r27-t005 -p "test_*.py"
+```
 
 🎉 CONGRATULATIONS ! 🎉
 

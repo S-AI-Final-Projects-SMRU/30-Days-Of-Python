@@ -21,6 +21,7 @@
   - [Python Web Scraping](#python-web-scraping)
     - [What is Web Scrapping](#what-is-web-scrapping)
   - [💻 Exercises: Day 22](#-exercises-day-22)
+  - [Added Activity: R27-T006 Bounded HTML Extraction Lab](#added-activity-r27-t006-bounded-html-extraction-lab)
 
 # 📘 Day 22
 
@@ -102,6 +103,23 @@ For reference check the [beautifulsoup documentation](https://www.crummy.com/sof
 1. Scrape the following website and store the data as json file(url = 'http://www.bu.edu/president/boston-university-facts-stats/').
 1. Extract the table in this url (https://archive.ics.uci.edu/ml/datasets.php) and change it to a json file
 2. Scrape the presidents table and store the data as json(https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States). The table is not very structured and the scrapping may take very long time.
+
+### Added Activity: R27-T006 Bounded HTML Extraction Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Parse a supplied local HTML fixture into title/link records and resolve relative URLs, without making any network request. Lab: [applied-labs/r27-t006](./applied-labs/r27-t006/README.md)
+
+| Input (base `https://example.invalid`) | Expected result |
+| :--- | :--- |
+| `<a href="/docs">Docs</a>` | `{"title": "Docs", "url": "https://example.invalid/docs"}` |
+| `<a>Coming soon</a>` (no href) | skipped |
+
+The lab starts from a working version, captures its output, then extracts URL resolution into `resolve_link()` while the tests confirm that the output is unchanged.
+
+```sh
+python3 -m unittest discover -s 22_Day_Web_scraping/applied-labs/r27-t006 -p "test_*.py"
+```
 
 🎉 CONGRATULATIONS ! 🎉
 

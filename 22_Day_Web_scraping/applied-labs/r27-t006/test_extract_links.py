@@ -11,7 +11,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from example import BASE_URL, FIXTURE_PATH, extract_links
+import before_refactor
+from example import BASE_URL, FIXTURE_PATH, extract_links, resolve_link
 
 HERE = Path(__file__).resolve().parent
 
@@ -60,6 +61,33 @@ class TestNoNetwork(unittest.TestCase):
         ).stdout
         self.assertIn("https://example.invalid/docs", out)
         self.assertEqual(len(out.strip().splitlines()), 3)
+
+
+class TestRefactorKeepsContract(unittest.TestCase):
+    """resolve_link() was extracted from the parser; behavior must not change."""
+
+    SAMPLES = [
+        '<a href="/docs">Docs</a>',
+        "<a>no href</a>",
+        '<a href="">empty href</a>',
+        '<p><a href="a/b.html">Nested <b>bold</b> text</a></p>',
+        '<a href="../up">Up</a><a href="?q=1">Query</a>',
+        "",
+    ]
+
+    def test_resolve_link(self):
+        self.assertEqual(resolve_link("https://example.invalid", "/docs"), "https://example.invalid/docs")
+        self.assertEqual(resolve_link("https://example.invalid", "https://other.invalid/x"), "https://other.invalid/x")
+        self.assertIsNone(resolve_link("https://example.invalid", None))
+
+    def test_refactored_matches_working_version(self):
+        samples = self.SAMPLES + [fixture_html()]
+        for html in samples:
+            with self.subTest(html=html[:40]):
+                self.assertEqual(
+                    extract_links(html, "https://example.invalid/base/page.html"),
+                    before_refactor.extract_links(html, "https://example.invalid/base/page.html"),
+                )
 
 
 if __name__ == "__main__":

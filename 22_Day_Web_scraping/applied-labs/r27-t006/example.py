@@ -7,6 +7,10 @@ https://example.invalid/docs. An <a> with no href is skipped.
 
 Only the supplied HTML string is parsed (stdlib html.parser). Nothing is
 downloaded, so no network request is ever made.
+
+Refactor: the working version resolved URLs inline inside the parser. That one
+responsibility is now its own named function, resolve_link(). The contract and
+the output are unchanged (see before_refactor.py and the tests).
 """
 
 from __future__ import annotations
@@ -17,6 +21,17 @@ from urllib.parse import urljoin
 
 BASE_URL = "https://example.invalid"
 FIXTURE_PATH = Path(__file__).with_name("fixture.html")
+
+
+def resolve_link(base_url: str, href: str | None) -> str | None:
+    """Turn an href into an absolute URL, or None when the tag has no href.
+
+    "/docs" under "https://example.invalid" -> "https://example.invalid/docs".
+    Absolute URLs are returned unchanged. No request is made.
+    """
+    if href is None:
+        return None
+    return urljoin(base_url, href)
 
 
 class LinkParser(HTMLParser):
@@ -43,9 +58,10 @@ class LinkParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "a" and self._in_link:
             self._in_link = False
-            if self._href is not None:
+            url = resolve_link(self.base_url, self._href)
+            if url is not None:
                 title = " ".join("".join(self._text).split())
-                self.records.append({"title": title, "url": urljoin(self.base_url, self._href)})
+                self.records.append({"title": title, "url": url})
 
 
 def extract_links(html: str, base_url: str = BASE_URL) -> list[dict[str, str]]:

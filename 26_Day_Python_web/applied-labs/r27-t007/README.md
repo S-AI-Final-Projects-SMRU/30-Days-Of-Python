@@ -45,6 +45,10 @@ output: (200, {'sum': 5})
 200 {'sum': 5}
 ```
 
+## Flask adapter (after the pure tests pass)
+
+`flask_app.py` adds a `POST /add` route that only passes the raw body to `handle_add()` and returns `jsonify(payload), status`. `test_flask_app.py` checks that the route returns exactly what the pure handler returns. Those tests are skipped if Flask isn't installed (`pip install flask`), so the pure tests still run anywhere.
+
 ## Run
 
 ```bash

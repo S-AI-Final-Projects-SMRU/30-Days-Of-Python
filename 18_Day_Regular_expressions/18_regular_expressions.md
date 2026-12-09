@@ -40,6 +40,7 @@
     - [Exercises: Level 1](#exercises-level-1)
     - [Exercises: Level 2](#exercises-level-2)
     - [Exercises: Level 3](#exercises-level-3)
+    - [Added Activity: R27-T008 Date Token Lab](#added-activity-r27-t008-date-token-lab)
 
 # 📘 Day 18
 
@@ -453,6 +454,24 @@ distance = 8 -(-12) # 20
     I am a teacher and I love teaching There is nothing as more rewarding as educating and empowering people I found teaching more interesting than any other jobs Does this motivate you to be a teacher
     print(most_frequent_words(cleaned_text)) # [(3, 'I'), (2, 'teaching'), (2, 'teacher')]
     ```
+
+### Added Activity: R27-T008 Date Token Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Extract a `YYYY-MM-DD` token with named groups (`(?P<year>...)`), then validate the real calendar date separately with `datetime.date`. Lab: [applied-labs/r27-t008](./applied-labs/r27-t008/README.md)
+
+| Input | Expected result |
+| :--- | :--- |
+| `2024-02-29` | accepted (leap year) |
+| `2023-02-29` | rejected, even though it matches the pattern |
+| text without a token | no result |
+
+The example shows the error state and the empty state, then recovers on the next valid input without restarting.
+
+```sh
+python3 -m unittest discover -s 18_Day_Regular_expressions/applied-labs/r27-t008 -p "test_*.py"
+```
 
 🎉 CONGRATULATIONS ! 🎉
 

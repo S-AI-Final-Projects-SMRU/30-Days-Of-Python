@@ -35,6 +35,7 @@
       - [Create requirements and Procfile](#create-requirements-and-procfile)
       - [Pushing project to heroku](#pushing-project-to-heroku)
   - [Exercises: Day 26](#exercises-day-26)
+  - [Added Activity: R27-T007 Pure API Handler Lab](#added-activity-r27-t007-pure-api-handler-lab)
 
 # 📘 Day 26
 
@@ -564,6 +565,24 @@ After this step you will get an application like [this](http://thirdaysofpython-
 ## Exercises: Day 26
 
 1. You will build [this application](https://thirtydaysofpython-v1-final.herokuapp.com/). Only the text analyser part is left
+
+### Added Activity: R27-T007 Pure API Handler Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Write a request handler for adding two JSON numbers as a plain, testable function, and adapt it to a Flask route only after its tests pass. Lab: [applied-labs/r27-t007](./applied-labs/r27-t007/README.md)
+
+| Request body | Expected result |
+| :--- | :--- |
+| `{"a": 2, "b": 3}` | status `200`, `{"sum": 5}` |
+| `{"a": 2}` (missing b) | status `400` |
+| `{"a": "2", "b": 3}` (string) | status `400` (rejected) |
+
+The lab README walks from input through intermediate state to output, and the tests run that README example.
+
+```sh
+python3 -m unittest discover -s 26_Day_Python_web/applied-labs/r27-t007 -p "test_*.py"
+```
 
 
 🎉 CONGRATULATIONS ! 🎉

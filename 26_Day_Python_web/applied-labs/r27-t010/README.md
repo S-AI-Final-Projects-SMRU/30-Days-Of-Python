@@ -35,6 +35,10 @@ A **focused test** then sends `{"a": "2", "b": 3}` and `{"a": true, "b": 3}`, an
 
 So if someone ever weakens that condition, the test suite catches it. The mutant is never saved in the repo.
 
+## Flask adapter (after the pure tests pass)
+
+`flask_app.py` adds a `POST /add` route that only calls `handle_add()` and returns `jsonify(payload), status`. Its tests are skipped when Flask isn't installed.
+
 ## Run
 
 ```bash

@@ -25,6 +25,7 @@
     - [Creating a Lambda Function](#creating-a-lambda-function)
     - [Lambda Function Inside Another Function](#lambda-function-inside-another-function)
   - [💻 Exercises: Day 13](#-exercises-day-13)
+  - [Added Activity: R27-T004 Filtered Comprehension Lab](#added-activity-r27-t004-filtered-comprehension-lab)
 
 # 📘 Day 13
 
@@ -203,6 +204,23 @@ print(two_power_of_five)  # 32
    ['Asabeneh Yetaeyeh', 'David Smith', 'Donald Trump', 'Bill Gates']
    ```
 7. Write a lambda function which can solve a slope or y-intercept of linear functions.
+
+### Added Activity: R27-T004 Filtered Comprehension Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Build a dict that maps even integers to their squares with a filtered comprehension, without changing the input list. Lab: [applied-labs/r27-t004](./applied-labs/r27-t004/README.md)
+
+| Input | Expected result |
+| :--- | :--- |
+| `[-2, -1, 0, 1, 2]` | `{-2: 4, 0: 0, 2: 4}` |
+| `[1, 3, 5]` (odd only) | `{}` |
+
+Invariant tested after each step of a short append/remove sequence: the keys are exactly the even values in the list, each value is its key squared, and the input is not modified.
+
+```sh
+python3 -m unittest discover -s 13_Day_List_comprehension/applied-labs/r27-t004 -p "test_*.py"
+```
 
 🎉 CONGRATULATIONS ! 🎉
 

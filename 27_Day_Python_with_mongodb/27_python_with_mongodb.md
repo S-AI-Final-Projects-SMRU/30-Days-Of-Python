@@ -35,6 +35,7 @@
     - [Delete Document](#delete-document)
     - [Drop a collection](#drop-a-collection)
   - [💻 Exercises: Day 27](#-exercises-day-27)
+  - [Added Activity: Applied Lab (R27-T001)](#added-activity-applied-lab-r27-t001)
 
 # 📘 Day 27
 
@@ -654,6 +655,15 @@ db.students.drop()
 Now, we have deleted the students collection from the database.
 
 ## 💻 Exercises: Day 27
+
+### Added Activity: Applied Lab (R27-T001)
+
+> Note: This is an added applied-lab activity (not an original numbered exercise or exercise level from the Day 27 lesson).
+
+* **Lab**: [R27-T001 — Document-Store Interface & In-Memory Test Adapter](./applied-labs/r27-t001/README.md) ([example.py](./applied-labs/r27-t001/example.py), [test_document_store.py](./applied-labs/r27-t001/test_document_store.py))
+* **Focus**: Defines a small `DocumentStore` interface and a local `InMemoryDocumentStore` test adapter for `insert` / `find` / `update`, distinct from a live `pymongo` / MongoDB cluster integration.
+* **Inputs**: Insert `{"id": 1, "name": "Ada"}`, update `id=1` name to `"Grace"`, call `find(1)`, and attempt a duplicate insert with `id=1`.
+* **Expected Result**: `find(1)` returns `{"id": 1, "name": "Grace"}`, and inserting a duplicate `id` is rejected with `DuplicateDocumentError`.
 
 🎉 CONGRATULATIONS ! 🎉
 

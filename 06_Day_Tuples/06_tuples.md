@@ -31,6 +31,7 @@
   - [💻 Exercises: Day 6](#-exercises-day-6)
     - [Exercises: Level 1](#exercises-level-1)
     - [Exercises: Level 2](#exercises-level-2)
+    - [Added Activity: R27-T009 Coordinate Tuples Lab](#added-activity-r27-t009-coordinate-tuples-lab)
 
 # Day 6:
 
@@ -249,6 +250,22 @@ del fruits
   ```py
   nordic_countries = ('Denmark', 'Finland','Iceland', 'Norway', 'Sweden')
   ```
+
+### Added Activity: R27-T009 Coordinate Tuples Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Translate a tuple of 2D points by `(dx, dy)` and return new tuples, leaving the input unchanged. Lab: [applied-labs/r27-t009](./applied-labs/r27-t009/README.md)
+
+| Input | Shift | Expected result |
+| :--- | :--- | :--- |
+| `((1, 2), (3, 4))` | `(2, -1)` | `((3, 1), (5, 3))`; input unchanged |
+
+The lab also runs three bounded input sizes (1, 100 and 10,000 points), checks correctness, and reports operation counts (2 additions per point) instead of a speed threshold.
+
+```sh
+python3 -m unittest discover -s 06_Day_Tuples/applied-labs/r27-t009 -p "test_*.py"
+```
 
 
 [<< Day 5](../05_Day_Lists/05_lists.md) | [Day 7 >>](../07_Day_Sets/07_sets.md)

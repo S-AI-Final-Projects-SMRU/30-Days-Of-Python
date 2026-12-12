@@ -36,6 +36,7 @@
       - [Pushing project to heroku](#pushing-project-to-heroku)
   - [Exercises: Day 26](#exercises-day-26)
   - [Added Activity: R27-T007 Pure API Handler Lab](#added-activity-r27-t007-pure-api-handler-lab)
+  - [Added Activity: R27-T010 Pure API Handler Regression Lab](#added-activity-r27-t010-pure-api-handler-regression-lab)
 
 # 📘 Day 26
 
@@ -582,6 +583,24 @@ The lab README walks from input through intermediate state to output, and the te
 
 ```sh
 python3 -m unittest discover -s 26_Day_Python_web/applied-labs/r27-t007 -p "test_*.py"
+```
+
+### Added Activity: R27-T010 Pure API Handler Regression Lab
+
+> This is an **added activity**, not one of the original numbered exercises above.
+
+Write a request handler for adding two JSON numbers as a plain, testable function, and adapt it to a Flask route only after its tests pass. Lab: [applied-labs/r27-t010](./applied-labs/r27-t010/README.md)
+
+| Request body | Expected result |
+| :--- | :--- |
+| `{"a": 2, "b": 3}` | status `200`, `{"sum": 5}` |
+| `{"a": 2}` (missing b) | status `400` |
+| `{"a": "2", "b": 3}` (string) | status `400` (rejected) |
+
+A focused test passes on the real code and fails on a temporary one-line mutant of the decisive "is it a number?" condition.
+
+```sh
+python3 -m unittest discover -s 26_Day_Python_web/applied-labs/r27-t010 -p "test_*.py"
 ```
 
 
